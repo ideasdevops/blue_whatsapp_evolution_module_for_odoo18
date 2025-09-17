@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Demo Company Configuration -->
+        <record id="demo_company_whatsapp_config" model="res.company">
+            <field name="name">Demo Company WhatsApp</field>
+            <field name="evolution_api_url">https://api.evolution.com</field>
+            <field name="evolution_global_token">demo_token_12345</field>
+            <field name="evolution_api_instance">demo_instance_001</field>
+        </record>
+        
+        <!-- Demo Partner with Mobile -->
+        <record id="demo_partner_mobile" model="res.partner">
+            <field name="name">João Silva</field>
+            <field name="mobile">+5511999999999</field>
+            <field name="email">joao.silva@demo.com</field>
+        </record>
+        
+    </data>
+</odoo>

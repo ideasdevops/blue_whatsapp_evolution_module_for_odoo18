@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_blue_whatsapp_account_tree" model="ir.ui.view">
+        <field name="name">blue.whatsapp.account.tree</field>
+        <field name="model">blue.whatsapp.account</field>
+        <field name="arch" type="xml">
+            <list string="Contas WhatsApp">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="evolution_instance_status"/>
+                <field name="evolution_last_connection"/>
+                <field name="evolution_restart_count"/>
+                <field name="evolution_error_count"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_blue_whatsapp_account_form" model="ir.ui.view">
+        <field name="name">blue.whatsapp.account.form</field>
+        <field name="model">blue.whatsapp.account</field>
+        <field name="arch" type="xml">
+            <form string="Conta WhatsApp Evolution">
+                <header>
+                    <button name="action_sync_company_data" string="Sincronizar Dados da Empresa" type="object" class="oe_highlight"/>
+                    <button name="action_sync_evolution_instance" string="Sincronizar Instância" type="object" class="oe_highlight"/>
+                    <button name="action_debug_list_instances" string="Debug: Listar Instâncias" type="object" class="btn-secondary"/>
+                    <button name="action_test_endpoints" string="Testar Endpoints" type="object" class="btn-secondary"/>
+                    <button name="action_test_webhook_endpoints" string="Testar Webhooks" type="object" class="btn-secondary"/>
+                    <button name="action_explore_all_endpoints" string="🔍 Explorar Tudo" type="object" class="btn-warning"/>
+                    <button name="action_explore_native_endpoints" string="🚀 Endpoints Nativos" type="object" class="btn-primary"/>
+                    <button name="action_test_native_endpoint" string="🎯 Testar Endpoint Nativo" type="object" class="btn-success"/>
+                    <button name="action_test_chatwoot_webhook" string="🎯 Testar Endpoint Correto" type="object" class="btn-info"/>
+                    <button name="action_test_send_message" string="Testar Envio" type="object" class="btn-success"/>
+                    <button name="create_evolution_instance" string="Criar Instância" type="object" class="oe_highlight"/>
+                    <button name="connect_evolution_instance" string="Conectar" type="object"/>
+                    <button name="restart_evolution_instance" string="Reiniciar" type="object"/>
+                    <button name="get_evolution_connection_status" string="Atualizar Status" type="object"/>
+                    <button name="logout_evolution_instance" string="Logout" type="object"/>
+                    <button name="delete_evolution_instance" string="Deletar Instância" type="object"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nome da Conta WhatsApp"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Informações Gerais">
+                            <field name="active"/>
+                            <field name="company_id"/>
+                            <field name="allowed_company_ids" widget="many2many_tags"/>
+                        </group>
+                        
+                        <group string="Status da Instância">
+                            <field name="evolution_instance_status"/>
+                            <field name="evolution_last_connection"/>
+                            <field name="evolution_restart_count"/>
+                            <field name="evolution_error_count"/>
+                        </group>
+                    </group>
+
+                    <group string="Configuração da API Evolution">
+                        <group string="URL e Token">
+                            <field name="evolution_api_url" readonly="1"/>
+                            <field name="evolution_global_token" readonly="1" password="True"/>
+                        </group>
+                        
+                        <group string="Instância">
+                            <field name="evolution_instance_id" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_blue_whatsapp_account" model="ir.actions.act_window">
+        <field name="name">Contas WhatsApp</field>
+        <field name="res_model">blue.whatsapp.account</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crie sua primeira conta WhatsApp Evolution!
+            </p>
+            <p>
+                Configure uma nova conta para integrar com a API Evolution e começar a enviar mensagens WhatsApp.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_blue_whatsapp_account"
+              name="Contas WhatsApp"
+              parent="menu_blue_whatsapp_root"
+              action="action_blue_whatsapp_account"
+              sequence="10"/>
+
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista de Formulario para Presupuestos -->
+        <record id="view_sale_order_form_whatsapp_button" model="ir.ui.view">
+            <field name="name">sale.order.view.form.inherit.whatsapp.button</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- Agregar botón de WhatsApp en el header -->
+                <xpath expr="//header" position="inside">
+                    <button name="action_send_whatsapp" 
+                            string="Enviar WhatsApp" 
+                            type="object" 
+                            class="btn-primary"
+                            icon="fa-whatsapp"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vista de Lista para Presupuestos -->
+        <record id="view_sale_order_list_whatsapp_button" model="ir.ui.view">
+            <field name="name">sale.order.view.list.inherit.whatsapp.button</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <!-- Agregar botón de WhatsApp en la lista -->
+                <xpath expr="//list" position="inside">
+                    <button name="action_send_whatsapp" 
+                            string="WhatsApp" 
+                            type="object" 
+                            icon="fa-whatsapp"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

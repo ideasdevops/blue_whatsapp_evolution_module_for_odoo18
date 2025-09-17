@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Visão do modelo de resposta da API -->
+        <record id="view_api_response_form" model="ir.ui.view">
+            <field name="name">api.response.form</field>
+            <field name="model">api.response</field>
+            <field name="arch" type="xml">
+                <form string="Resposta da API" create="false" edit="false">
+                    <sheet>
+                        <group>
+                            <field name="response" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

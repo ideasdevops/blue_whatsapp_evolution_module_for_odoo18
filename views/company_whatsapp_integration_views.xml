@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Company Form View Extension -->
+    <record id="view_company_form_inherit_whatsapp" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.whatsapp</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="WhatsApp Evolution API" name="whatsapp_integration">
+                    <group string="Configuração da API Evolution">
+                        <group string="URL e Token">
+                            <field name="evolution_api_url" placeholder="https://api.evolution.com"/>
+                            <field name="evolution_global_token" password="True" placeholder="Token da API Evolution"/>
+                        </group>
+                        
+                        <group string="Instância">
+                            <field name="evolution_api_instance" placeholder="ID da instância"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Ações">
+                        <button name="action_validate_whatsapp_config" 
+                                string="Validar Configuração" 
+                                type="object" 
+                                class="btn-primary"/>
+                        
+                        <button name="action_test_whatsapp_api" 
+                                string="Testar Conexão" 
+                                type="object" 
+                                class="btn-secondary"/>
+                    </group>
+                    
+                    <group string="Status da Integração">
+                        <field name="api_response" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
